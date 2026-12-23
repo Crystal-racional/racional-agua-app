@@ -12,7 +12,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#2865ad">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--bg:#f4f6fa;--card:#fff;--ink:#0f1a2e;--mut:#667085;--line:#e6eaf1;--blue:#2865ad;--blueT:#e7eef8;--mag:#b3246f;--magT:#fbe8f1;--ok:#0aac23;--warn:#f0a500;--crit:#dc3c3d;--okT:#e3f6e6;--warnT:#fff4d9;--critT:#fde8e8;--okInk:#006c10;--warnInk:#8a5a00;--critInk:#b42323;--r:18px;--sh:0 1px 2px rgba(16,24,40,.04),0 4px 14px rgba(16,24,40,.05)}
 *{box-sizing:border-box;min-width:0}
@@ -415,6 +415,42 @@ body.nonav #shell{grid-template-columns:minmax(0,1fr)}body.nonav #nav{display:no
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:30;box-shadow:var(--sh);max-width:90vw}
 @media(max-width:640px){.quem{display:none}#top .proto:has(#vercomo[hidden]){width:auto;display:flex}}
 .mtab select{min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:6px 8px;font-size:14px;max-width:100%}
+
+/* ===== Visual v2: cores e fontes da plataforma de água atual; cards compactos numa linha ===== */
+:root{--bg:#f4f8fd;--card:#fff;--line:#d9e4f2;--ink:#0d1f3c;--mut:#4a5d7a;--blue:#1766d6;--blueT:#e3eefc;--navy:#1a3ea6;
+ --okInk:#14804a;--okT:#ddf3e6;--warnInk:#b26200;--warnT:#fdf0d9;--critInk:#c62a20;--critT:#fde2df;--fd:"Archivo","Helvetica Neue",Arial,sans-serif}
+body{font-family:"IBM Plex Sans","Segoe UI",Roboto,Arial,sans-serif}
+h1,.hello h1,.head h1{font-family:var(--fd);color:var(--navy);letter-spacing:-.01em}
+.btn{background:var(--blue)}.btn.ghost{background:#fff;color:var(--blue);border-color:color-mix(in srgb,var(--blue) 40%,#fff)}
+.card,.todo,.metac{border-color:var(--line);border-radius:16px}
+#top{border-bottom-color:var(--line)}
+/* cards da tela inicial */
+.tiles{grid-template-columns:repeat(auto-fit,minmax(min(100%,178px),1fr))!important;gap:12px}
+.tiles:has(> .tile:nth-child(8)){grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr))!important}
+.tile{position:relative;overflow:hidden;border-radius:16px;padding:16px 14px 13px;gap:7px;min-height:118px;border:1px solid var(--line);box-shadow:0 1px 2px rgba(13,31,60,.04)}
+.tile::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--c,var(--blue))}
+.tile .tt{font:700 15px/1.2 var(--fd);color:var(--ink);gap:9px}
+.tile .tt .ib{background:var(--c);color:#fff;width:30px;height:30px;border-radius:9px}
+.tile .tt .ib svg{width:17px;height:17px;color:#fff;stroke:#fff}
+.tile .chev{font-size:18px}
+.tile .n{font:800 26px/1.1 var(--fd);color:var(--ink);letter-spacing:-.01em;margin-top:2px}
+.tile .n.txt{font-size:18px;line-height:1.25}
+.tile .n small{font:600 12.5px "IBM Plex Sans",sans-serif;color:var(--mut);letter-spacing:0}
+.tile .dot{font-size:12.5px;white-space:normal;line-height:1.3}
+.tile .tviz,.tile .s{display:none}
+/* vendedores */
+.vsum{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}
+.vsum .ch2{font-size:13px;padding:5px 10px}
+.vtab2{padding:6px 0}
+.vrow{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.4fr) minmax(0,1fr);gap:16px;align-items:center;padding:11px 18px;border-top:1px solid var(--line)}
+.vrow.vh{border-top:0;font:700 12px var(--fd);text-transform:uppercase;letter-spacing:.05em;color:var(--mut);padding-top:8px;padding-bottom:8px}
+.vrow .vn{display:grid;min-width:0}.vrow .vn b{font:800 15px var(--fd);color:var(--navy);margin-right:6px}
+.vrow .vn{display:block}.vrow .vn small{display:block;color:var(--mut);font-size:12px}
+.vrow .vp{display:grid;grid-template-columns:1fr 62px;gap:10px;align-items:center}
+.vrow .pv{font:800 16px var(--fd);text-align:right}.pv.ok{color:var(--okInk)}.pv.warn{color:var(--warnInk)}.pv.crit{color:var(--critInk)}.pv.none{color:var(--mut);font-size:12px}
+.vrow .vf{display:grid}.vrow .vf b{font:800 15px var(--fd)}.vrow .vf small{color:var(--mut);font-size:12px}.okv{color:var(--okInk)}
+.vrow.crit{background:color-mix(in srgb,var(--critT) 45%,#fff)}
+@media(max-width:640px){.vrow{grid-template-columns:1fr 1fr;gap:8px 12px;padding:12px 14px}.vrow .vn{grid-column:1/-1}.vrow.vh{display:none}}
 </style>
 <script src="config.js"></script>
 <script type="module" src="app.js"></script>
